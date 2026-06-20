@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Praveen Shivalingaiah — Golang &amp; DevOps Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --accent:#6BA3D6; --accent-bright:#8FBEE0; --accent-rgb:107,163,214;
+      --bg:#0C1826; --bg-rgb:12,24,38; --bg-alt:#0A131F;
+      --surface:#0F1F30; --surface-2:#13273B; --surface-3:#15293D;
+      --text:#EEF1F5; --text-mid:#C3CEDB; --text-dim:#9DB0C4; --text-faint:#6F87A0;
+      --on-accent:#0C1826;
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .4s,color .4s}
+    ::selection{background:var(--accent);color:var(--on-accent)}
+    a{text-decoration:none;color:inherit}
+    @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    @keyframes blink{0%,100%{opacity:.4}50%{opacity:1}}
+
+    /* NAV */
+    .nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:20px clamp(20px,5vw,72px);background:rgba(var(--bg-rgb),.82);backdrop-filter:blur(10px);border-bottom:1px solid rgba(var(--accent-rgb),.14);transition:background .4s}
+    .nav-logo{font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:600;letter-spacing:.02em}
+    .nav-logo .dot{color:var(--accent)}
+    .nav-links{display:flex;gap:clamp(16px,2.5vw,36px);align-items:center;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.04em;color:var(--text-dim)}
+    .nav-links a{transition:color .2s}
+    .nav-links a:hover{color:var(--text)}
+    .nav-cta{padding:8px 16px;border:1px solid var(--accent);border-radius:2px;color:var(--accent)!important;transition:all .2s!important}
+    .nav-cta:hover{background:var(--accent)!important;color:var(--on-accent)!important}
+
+    /* HERO */
+    .hero{position:relative;padding:clamp(56px,10vw,130px) clamp(20px,5vw,72px) clamp(40px,6vw,72px)}
+    .hero-wm{position:absolute;top:clamp(40px,8vw,90px);right:clamp(-40px,-2vw,0px);font-family:'IBM Plex Mono',monospace;font-size:clamp(180px,30vw,420px);font-weight:600;color:rgba(var(--accent-rgb),.05);line-height:.8;letter-spacing:-.04em;pointer-events:none;user-select:none;transition:opacity .4s}
+    .hero-wm.hidden{opacity:0}
+    .hero-inner{position:relative;max-width:1200px}
+    .hero-kicker{display:flex;align-items:center;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:clamp(12px,1.4vw,15px);letter-spacing:.14em;color:var(--accent);margin-bottom:clamp(20px,3vw,34px)}
+    .hero-kicker::before{content:'';width:clamp(28px,5vw,56px);height:1px;background:var(--accent);display:inline-block}
+    .hero-h1{font-size:clamp(40px,12vw,196px);font-weight:700;line-height:.86;letter-spacing:-.04em;margin-bottom:clamp(24px,3.5vw,40px);overflow-wrap:anywhere}
+    .hero-h1 .acc{color:var(--accent)}
+    .hero-tagline{font-size:clamp(19px,2.6vw,34px);font-weight:500;line-height:1.28;max-width:18ch;letter-spacing:-.01em}
+    .hero-sub{font-size:clamp(15px,1.6vw,19px);line-height:1.6;max-width:46ch;color:var(--text-dim);margin-top:20px}
+    .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(32px,4vw,48px)}
+    .btn-pri{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;background:var(--accent);color:var(--on-accent);border-radius:2px;font-weight:600;font-size:15px;transition:transform .2s,background .2s}
+    .btn-pri:hover{background:var(--accent-bright);transform:translateY(-2px)}
+    .btn-pri .arr{font-family:'IBM Plex Mono',monospace}
+    .btn-sec{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border:1px solid rgba(157,176,196,.4);color:var(--text);border-radius:2px;font-weight:500;font-size:15px;transition:border-color .2s}
+    .btn-sec:hover{border-color:var(--accent)}
+
+    /* MARQUEE */
+    .marquee-wrap{border-top:1px solid rgba(var(--accent-rgb),.16);border-bottom:1px solid rgba(var(--accent-rgb),.16);padding:clamp(16px,2vw,22px) 0;overflow:hidden;white-space:nowrap;background:var(--bg-alt);transition:background .4s}
+    .marquee-wrap.hidden{display:none}
+    .marquee-inner{display:inline-flex;animation:marquee 32s linear infinite;will-change:transform}
+    .marquee-chunk{display:inline-flex;gap:clamp(28px,4vw,56px);padding-right:clamp(28px,4vw,56px);font-family:'IBM Plex Mono',monospace;font-size:clamp(15px,2vw,22px);font-weight:500;letter-spacing:.02em;color:var(--text-faint)}
+    .marquee-chunk .sep{color:var(--accent)}
+
+    /* STATS */
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));border-bottom:1px solid rgba(var(--accent-rgb),.14)}
+    .stat{padding:clamp(32px,4vw,52px) clamp(20px,5vw,72px);border-right:1px solid rgba(var(--accent-rgb),.14)}
+    .stat:last-child{border-right:none}
+    .stat-n{font-size:clamp(40px,5vw,68px);font-weight:700;letter-spacing:-.03em;line-height:1}
+    .stat-n .acc{color:var(--accent)}
+    .stat-l{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--text-dim);margin-top:10px;letter-spacing:.04em}
+
+    /* SECTION HEADER */
+    .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:clamp(36px,5vw,64px)}
+    .sec-num{font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--accent);letter-spacing:.08em}
+    .sec-title{font-size:clamp(32px,5.5vw,72px);font-weight:700;letter-spacing:-.03em;line-height:1}
+
+    /* WORK */
+    .work-sec{padding:clamp(56px,8vw,120px) clamp(20px,5vw,72px);max-width:1300px;margin:0 auto}
+    .work-list{display:flex;flex-direction:column;gap:clamp(20px,2.5vw,32px)}
+    .card{display:block;border:1px solid rgba(var(--accent-rgb),.18);border-radius:4px;padding:clamp(28px,4vw,52px);background:var(--surface);transition:border-color .25s,transform .25s}
+    .card:hover{border-color:var(--accent);transform:translateY(-3px)}
+    .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:clamp(20px,3vw,48px);align-items:start}
+    .card-tag{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--accent);letter-spacing:.1em;margin-bottom:16px}
+    .card-title{font-size:clamp(26px,3.5vw,44px);font-weight:700;letter-spacing:-.02em;line-height:1.05}
+    .card-desc{font-size:clamp(15px,1.5vw,18px);line-height:1.65;color:var(--text-mid)}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+    .tag{font-family:'IBM Plex Mono',monospace;font-size:12px;padding:6px 12px;border:1px solid rgba(157,176,196,.3);border-radius:2px;color:var(--text-dim)}
+    .tag.hi{border-color:rgba(var(--accent-rgb),.4);color:var(--accent)}
+
+    /* EXPERIENCE */
+    .exp-sec{padding:clamp(56px,8vw,120px) clamp(20px,5vw,72px);background:var(--bg-alt);border-top:1px solid rgba(var(--accent-rgb),.14);border-bottom:1px solid rgba(var(--accent-rgb),.14);transition:background .4s}
+    .exp-inner{max-width:1100px;margin:0 auto}
+    .role{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(8px,2vw,40px);padding:clamp(24px,3vw,38px) 0;border-top:1px solid rgba(var(--accent-rgb),.16)}
+    .role:last-child{border-bottom:1px solid rgba(var(--accent-rgb),.16)}
+    .role-date{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--accent);letter-spacing:.04em}
+    .role-co{font-size:clamp(15px,1.4vw,17px);color:var(--text-dim);margin-top:6px}
+    .role-body{grid-column:span 2}
+    .role-title{font-size:clamp(20px,2.4vw,28px);font-weight:600;letter-spacing:-.01em}
+    .role-desc{font-size:clamp(15px,1.4vw,17px);line-height:1.6;color:var(--text-mid);margin-top:12px}
+
+    /* STACK */
+    .stack-sec{padding:clamp(56px,8vw,120px) clamp(20px,5vw,72px);max-width:1300px;margin:0 auto}
+    .stack-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(16px,2vw,28px)}
+    .stack-card{border:1px solid rgba(var(--accent-rgb),.18);border-radius:4px;padding:clamp(24px,3vw,36px)}
+    .stack-cat{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--accent);letter-spacing:.1em;margin-bottom:18px}
+    .stack-items{display:flex;flex-direction:column;gap:11px;font-size:clamp(16px,1.6vw,19px);font-weight:500}
+
+    /* FOOTER */
+    .footer{padding:clamp(64px,9vw,140px) clamp(20px,5vw,72px);border-top:1px solid rgba(var(--accent-rgb),.14);position:relative;overflow:hidden}
+    .footer-wm{position:absolute;bottom:clamp(-30px,-3vw,-10px);left:clamp(-10px,0px,20px);font-family:'IBM Plex Mono',monospace;font-size:clamp(120px,22vw,300px);font-weight:600;color:rgba(var(--accent-rgb),.04);line-height:.8;pointer-events:none;user-select:none;letter-spacing:-.04em;transition:opacity .4s}
+    .footer-wm.hidden{opacity:0}
+    .footer-inner{position:relative;max-width:1100px;margin:0 auto}
+    .footer-ey{font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--accent);letter-spacing:.1em;margin-bottom:clamp(20px,3vw,30px)}
+    .footer-h2{font-size:clamp(40px,8vw,128px);font-weight:700;letter-spacing:-.04em;line-height:.92}
+    .footer-h2 .acc{color:var(--accent)}
+    .footer-sub{font-size:clamp(16px,1.8vw,21px);line-height:1.6;color:var(--text-dim);max-width:48ch;margin-top:clamp(24px,3vw,34px)}
+    .footer-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(32px,4vw,48px)}
+    .btn-em{display:inline-flex;align-items:center;gap:10px;padding:16px 30px;background:var(--accent);color:var(--on-accent);border-radius:2px;font-weight:600;font-size:16px;transition:background .2s,transform .2s}
+    .btn-em:hover{background:var(--accent-bright);transform:translateY(-2px)}
+    .btn-em .arr{font-family:'IBM Plex Mono',monospace}
+    .btn-ph{display:inline-flex;align-items:center;gap:10px;padding:16px 30px;border:1px solid rgba(157,176,196,.4);color:var(--text);border-radius:2px;font-weight:500;font-size:16px;transition:border-color .2s}
+    .btn-ph:hover{border-color:var(--accent)}
+    .footer-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;margin-top:clamp(56px,9vw,110px);padding-top:28px;border-top:1px solid rgba(var(--accent-rgb),.14);font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--text-faint);letter-spacing:.03em}
+    .footer-socials{display:flex;gap:24px}
+    .footer-socials a{transition:color .2s}
+    .footer-socials a:hover{color:var(--accent)}
+
+    /* CHAT */
+    .chat-widget{position:fixed;right:clamp(16px,3vw,32px);bottom:clamp(16px,3vw,32px);z-index:100;font-family:'Space Grotesk',sans-serif}
+    .chat-panel{position:absolute;bottom:72px;right:0;width:min(384px,calc(100vw - 32px));height:min(560px,calc(100vh - 120px));display:none;flex-direction:column;background:var(--surface);border:1px solid rgba(var(--accent-rgb),.28);border-radius:8px;box-shadow:0 24px 70px rgba(0,0,0,.55);overflow:hidden}
+    .chat-panel.open{display:flex}
+    .chat-hd{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid rgba(var(--accent-rgb),.16);background:var(--bg-alt)}
+    .chat-hd-l{display:flex;align-items:center;gap:10px}
+    .chat-dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(var(--accent-rgb),.18);flex-shrink:0}
+    .chat-name{font-size:15px;font-weight:600;line-height:1.1}
+    .chat-sub{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text-faint);letter-spacing:.04em;margin-top:2px}
+    .chat-x{background:none;border:none;cursor:pointer;color:var(--text-dim);font-size:22px;line-height:1;padding:4px;transition:color .2s}
+    .chat-x:hover{color:var(--text)}
+    .chat-msgs{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:14px}
+    .chat-welcome{font-size:13.5px;line-height:1.6;color:var(--text-dim);background:var(--bg-alt);border:1px solid rgba(var(--accent-rgb),.14);border-radius:10px;padding:13px 15px}
+    .msg-row{display:flex}
+    .msg-row.user{justify-content:flex-end}
+    .msg-row.bot{justify-content:flex-start}
+    .bubble{max-width:82%;font-size:14px;padding:11px 14px}
+    .bubble.user{line-height:1.55;background:var(--accent);color:var(--on-accent);border-radius:12px 12px 3px 12px}
+    .bubble.bot{line-height:1.6;background:var(--surface-3);color:var(--text);border-radius:12px 12px 12px 3px}
+    .typing{display:none;align-self:flex-start;gap:5px;padding:13px 16px;background:var(--surface-3);border-radius:12px 12px 12px 3px}
+    .typing.on{display:flex;align-items:center}
+    .td{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:blink 1.2s ease infinite}
+    .td:nth-child(2){animation-delay:.2s}
+    .td:nth-child(3){animation-delay:.4s}
+    .chat-sugg{display:flex;flex-wrap:wrap;gap:7px;padding:0 18px 14px}
+    .sugg-btn{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--text-dim);background:none;border:1px solid rgba(157,176,196,.3);border-radius:30px;padding:7px 13px;cursor:pointer;transition:all .2s}
+    .sugg-btn:hover{border-color:var(--accent);color:var(--accent)}
+    .chat-inp-wrap{display:flex;gap:8px;padding:13px 14px;border-top:1px solid rgba(var(--accent-rgb),.16);background:var(--bg-alt)}
+    .chat-inp{flex:1;background:var(--surface-2);border:1px solid rgba(var(--accent-rgb),.22);border-radius:8px;padding:11px 14px;color:var(--text);font-family:'Space Grotesk',sans-serif;font-size:14px;outline:none;transition:border-color .2s}
+    .chat-inp::placeholder{color:var(--text-faint)}
+    .chat-inp:focus{border-color:var(--accent)}
+    .chat-send{flex:none;width:42px;background:var(--accent);border:none;border-radius:8px;cursor:pointer;color:var(--on-accent);font-size:18px;font-weight:600;transition:background .2s}
+    .chat-send:hover{background:var(--accent-bright)}
+    .chat-btn{display:flex;align-items:center;gap:10px;height:56px;padding:0 22px;background:var(--accent);color:var(--on-accent);border:none;border-radius:30px;cursor:pointer;font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;box-shadow:0 10px 30px rgba(var(--accent-rgb),.35);transition:transform .2s,background .2s}
+    .chat-btn:hover{background:var(--accent-bright);transform:translateY(-2px)}
+    .chat-btn-icon{font-family:'IBM Plex Mono',monospace;font-size:18px}
+
+    /* TWEAKS */
+    .tweaks-tab{position:fixed;top:50%;right:-1px;transform:translateY(-50%);z-index:200;background:var(--surface);border:1px solid rgba(var(--accent-rgb),.28);border-right:none;border-radius:8px 0 0 8px;padding:14px 10px;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:.1em;writing-mode:vertical-lr;transform:translateY(-50%) rotate(180deg);transform-origin:right center;transition:background .2s}
+    .tweaks-tab:hover{background:var(--surface-2)}
+    .tweaks-panel{position:fixed;top:50%;right:0;transform:translateY(-50%);z-index:200;background:var(--surface);border:1px solid rgba(var(--accent-rgb),.28);border-right:none;border-radius:12px 0 0 12px;padding:24px 20px;width:220px;display:none;box-shadow:-8px 0 40px rgba(0,0,0,.3)}
+    .tweaks-panel.open{display:block}
+    .tw-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+    .tw-title{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--accent);letter-spacing:.1em}
+    .tw-close{background:none;border:none;cursor:pointer;color:var(--text-dim);font-size:20px;line-height:1;padding:0;transition:color .2s}
+    .tw-close:hover{color:var(--text)}
+    .tw-group{margin-bottom:18px}
+    .tw-label{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text-faint);letter-spacing:.08em;margin-bottom:8px}
+    .tw-opts{display:flex;flex-wrap:wrap;gap:6px}
+    .tw-btn{font-family:'IBM Plex Mono',monospace;font-size:11px;padding:6px 10px;border:1px solid rgba(var(--accent-rgb),.2);border-radius:4px;background:none;color:var(--text-dim);cursor:pointer;transition:all .2s;letter-spacing:.02em}
+    .tw-btn:hover{border-color:var(--accent);color:var(--accent)}
+    .tw-btn.on{background:rgba(var(--accent-rgb),.15);border-color:var(--accent);color:var(--accent)}
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#top" class="nav-logo">PRAVEEN<span class="dot">.S</span></a>
+  <div class="nav-links">
+    <a href="#work">work</a>
+    <a href="#experience">experience</a>
+    <a href="#stack">stack</a>
+    <a href="#contact" class="nav-cta">contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header id="top" class="hero">
+  <div class="hero-wm" id="hero-wm">5+</div>
+  <div class="hero-inner">
+    <div class="hero-kicker">SENIOR SOFTWARE ENGINEER</div>
+    <h1 class="hero-h1">Praveen<br><span class="acc">Shivalingaiah</span></h1>
+    <p class="hero-tagline">I build the systems that don't go down.</p>
+    <p class="hero-sub">Golang backend &amp; DevOps engineer shipping production-grade microservices and cloud-native infrastructure — from crypto trading engines to SaaS orchestration on Cisco &amp; HPE GreenLake.</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-pri">Get in touch <span class="arr">→</span></a>
+      <a href="#work" class="btn-sec">See selected work</a>
+    </div>
+  </div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap" id="marquee">
+  <div class="marquee-inner">
+    <div class="marquee-chunk">
+      <span>Golang</span><span class="sep">/</span><span>Kubernetes</span><span class="sep">/</span><span>AWS&nbsp;EKS</span><span class="sep">/</span><span>Terraform</span><span class="sep">/</span><span>ArgoCD</span><span class="sep">/</span><span>Docker</span><span class="sep">/</span><span>Jenkins</span><span class="sep">/</span><span>Helm</span><span class="sep">/</span><span>PostgreSQL</span><span class="sep">/</span>
+    </div>
+    <div class="marquee-chunk">
+      <span>Golang</span><span class="sep">/</span><span>Kubernetes</span><span class="sep">/</span><span>AWS&nbsp;EKS</span><span class="sep">/</span><span>Terraform</span><span class="sep">/</span><span>ArgoCD</span><span class="sep">/</span><span>Docker</span><span class="sep">/</span><span>Jenkins</span><span class="sep">/</span><span>Helm</span><span class="sep">/</span><span>PostgreSQL</span><span class="sep">/</span>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stat"><div class="stat-n">5<span class="acc">+</span></div><div class="stat-l">years building backend</div></div>
+  <div class="stat"><div class="stat-n">0<span class="acc">ms</span></div><div class="stat-l">downtime on releases</div></div>
+  <div class="stat"><div class="stat-n">4</div><div class="stat-l">companies shipped for</div></div>
+  <div class="stat"><div class="stat-n">AWS</div><div class="stat-l">certified practitioner</div></div>
+</section>
+
+<!-- WORK -->
+<section id="work" class="work-sec">
+  <div class="sec-head">
+    <span class="sec-num">01</span>
+    <h2 class="sec-title">Selected work</h2>
+  </div>
+  <div class="work-list">
+    <a href="#contact" class="card">
+      <div class="card-grid">
+        <div>
+          <div class="card-tag">SAAS ORCHESTRATION · HPE GREENLAKE</div>
+          <h3 class="card-title">Cloud Modules Orchestrator</h3>
+        </div>
+        <div>
+          <p class="card-desc">A SaaS orchestration framework on the GreenLake Redstone platform — Terraform-driven infrastructure, fault-tolerant Docker/Kubernetes services in a hybrid cloud, and fully automated release cycles via GitHub Actions and ArgoCD.</p>
+          <div class="tags">
+            <span class="tag">Terraform</span>
+            <span class="tag">Kubernetes</span>
+            <span class="tag">ArgoCD</span>
+            <span class="tag hi">zero-downtime</span>
+          </div>
+        </div>
+      </div>
+    </a>
+    <a href="#contact" class="card">
+      <div class="card-grid">
+        <div>
+          <div class="card-tag">REAL-TIME TRADING · WEB3</div>
+          <h3 class="card-title">Crypto Trading Engine</h3>
+        </div>
+        <div>
+          <p class="card-desc">A high-throughput cryptocurrency trading service in Golang built on the FIX protocol — handling real-time order execution at scale, backed by PostgreSQL within a tight microservices architecture.</p>
+          <div class="tags">
+            <span class="tag">Golang</span>
+            <span class="tag">FIX protocol</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag hi">low-latency</span>
+          </div>
+        </div>
+      </div>
+    </a>
+    <a href="#contact" class="card">
+      <div class="card-grid">
+        <div>
+          <div class="card-tag">E-LEARNING PLATFORM · PRODUCT</div>
+          <h3 class="card-title">Blooprinted</h3>
+        </div>
+        <div>
+          <p class="card-desc">An e-learning platform in the spirit of Udemy — scalable Golang + MongoDB microservices powering course management, user enrollment, and content streaming for thousands of learners.</p>
+          <div class="tags">
+            <span class="tag">Golang</span>
+            <span class="tag">MongoDB</span>
+            <span class="tag">microservices</span>
+            <span class="tag hi">content streaming</span>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="exp-sec">
+  <div class="exp-inner">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <h2 class="sec-title">Experience</h2>
+    </div>
+    <div>
+      <div class="role">
+        <div>
+          <div class="role-date">JUL 2025 — PRESENT</div>
+          <div class="role-co">UST · Client: Cisco Systems</div>
+        </div>
+        <div class="role-body">
+          <h3 class="role-title">Senior Software Engineer — Golang &amp; DevOps</h3>
+          <p class="role-desc">Building cloud-ready microservices in Golang and Python for CAE — Cisco's large-scale Cloud Application Enterprise platform — with a focus on reliability, containerized deployments, and CI/CD automation.</p>
+        </div>
+      </div>
+      <div class="role">
+        <div>
+          <div class="role-date">DEC 2022 — JUL 2025</div>
+          <div class="role-co">Quest Global Engineering</div>
+        </div>
+        <div class="role-body">
+          <h3 class="role-title">Golang &amp; DevOps Engineer</h3>
+          <p class="role-desc">Architected high-performance Golang applications, automated infrastructure with Terraform, and ran containerized deployments on AWS EKS. Built end-to-end CI/CD with Jenkins, GitHub Actions &amp; ArgoCD and standardized Kubernetes releases with Helm.</p>
+        </div>
+      </div>
+      <div class="role">
+        <div>
+          <div class="role-date">FEB 2022 — DEC 2022</div>
+          <div class="role-co">Rejolut · Web3</div>
+        </div>
+        <div class="role-body">
+          <h3 class="role-title">Golang Developer</h3>
+          <p class="role-desc">Designed and optimized RESTful APIs in Golang over PostgreSQL, built a FIX-protocol crypto trading service, led code reviews, and mentored junior developers while authoring API docs with Slate.</p>
+        </div>
+      </div>
+      <div class="role">
+        <div>
+          <div class="role-date">JAN 2021 — FEB 2022</div>
+          <div class="role-co">Project 10k · (CILA LABS)</div>
+        </div>
+        <div class="role-body">
+          <h3 class="role-title">Golang Developer</h3>
+          <p class="role-desc">Developed scalable Golang + MongoDB backend microservices powering two products — including Blooprinted, plus accounting and finance services built for accuracy and high availability under load.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STACK -->
+<section id="stack" class="stack-sec">
+  <div class="sec-head">
+    <span class="sec-num">03</span>
+    <h2 class="sec-title">The stack</h2>
+  </div>
+  <div class="stack-grid">
+    <div class="stack-card">
+      <div class="stack-cat">LANGUAGES</div>
+      <div class="stack-items"><span>Golang</span><span>Python</span><span>Shell scripting</span></div>
+    </div>
+    <div class="stack-card">
+      <div class="stack-cat">CLOUD &amp; CONTAINERS</div>
+      <div class="stack-items"><span>AWS — EKS, ECR, IAM, S3, EC2</span><span>Docker &amp; Kubernetes</span><span>Helm</span></div>
+    </div>
+    <div class="stack-card">
+      <div class="stack-cat">IaC &amp; CI/CD</div>
+      <div class="stack-items"><span>Terraform</span><span>Jenkins · GitHub Actions</span><span>ArgoCD</span></div>
+    </div>
+    <div class="stack-card">
+      <div class="stack-cat">DATA &amp; OBSERVABILITY</div>
+      <div class="stack-items"><span>PostgreSQL · MongoDB</span><span>Prometheus</span><span>Grafana</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<footer id="contact" class="footer">
+  <div class="footer-wm" id="footer-wm">go</div>
+  <div class="footer-inner">
+    <div class="footer-ey">04 — LET'S BUILD</div>
+    <h2 class="footer-h2">Have a system<br>that has to <span class="acc">stay up?</span></h2>
+    <p class="footer-sub">Open to senior roles in Golang backend, cloud architecture, and DevOps engineering. Let's talk about resilient, fast, automated infrastructure.</p>
+    <div class="footer-ctas">
+      <a href="mailto:praveenshivalingaiah55@gmail.com" class="btn-em">Email me <span class="arr">→</span></a>
+      <a href="tel:+919972282592" class="btn-ph">+91 99722 82592</a>
+    </div>
+    <div class="footer-bar">
+      <span>PRAVEEN S · GOLANG &amp; DEVOPS</span>
+      <div class="footer-socials">
+        <a href="#" id="link-linkedin">LinkedIn</a>
+        <a href="#" id="link-github">GitHub</a>
+        <a href="mailto:praveenshivalingaiah55@gmail.com">Email</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- CHAT WIDGET -->
+<div class="chat-widget">
+  <div class="chat-panel" id="chat-panel">
+    <div class="chat-hd">
+      <div class="chat-hd-l">
+        <div class="chat-dot"></div>
+        <div>
+          <div class="chat-name">Ask about Praveen</div>
+          <div class="chat-sub">backend &amp; devops · ai assistant</div>
+        </div>
+      </div>
+      <button class="chat-x" id="chat-close">×</button>
+    </div>
+    <div class="chat-msgs" id="chat-msgs">
+      <div class="chat-welcome">Hi — I'm Praveen's assistant. Ask me anything about his experience, stack, or projects.</div>
+      <div class="typing" id="typing"><div class="td"></div><div class="td"></div><div class="td"></div></div>
+    </div>
+    <div class="chat-sugg" id="chat-sugg">
+      <button class="sugg-btn" data-q="What's his strongest stack?">What's his strongest stack?</button>
+      <button class="sugg-btn" data-q="Tell me about CM Orchestrator">Tell me about CM Orchestrator</button>
+      <button class="sugg-btn" data-q="Where does he work now?">Where does he work now?</button>
+    </div>
+    <div class="chat-inp-wrap">
+      <input class="chat-inp" id="chat-inp" type="text" placeholder="Ask a question…">
+      <button class="chat-send" id="chat-send">→</button>
+    </div>
+  </div>
+  <button class="chat-btn" id="chat-toggle">
+    <span class="chat-btn-icon" id="chat-icon">✦</span>
+    <span id="chat-label">Ask me anything</span>
+  </button>
+</div>
+
+<!-- TWEAKS -->
+<button class="tweaks-tab" id="tweaks-tab">TWEAKS</button>
+<div class="tweaks-panel" id="tweaks-panel">
+  <div class="tw-hd">
+    <span class="tw-title">TWEAKS</span>
+    <button class="tw-close" id="tw-close">×</button>
+  </div>
+  <div class="tw-group">
+    <div class="tw-label">ACCENT</div>
+    <div class="tw-opts" id="acc-opts">
+      <button class="tw-btn on" data-v="Steel Blue">Steel Blue</button>
+      <button class="tw-btn" data-v="Ice Cyan">Ice Cyan</button>
+      <button class="tw-btn" data-v="Arctic Teal">Arctic Teal</button>
+      <button class="tw-btn" data-v="Slate Violet">Slate Violet</button>
+    </div>
+  </div>
+  <div class="tw-group">
+    <div class="tw-label">THEME</div>
+    <div class="tw-opts" id="theme-opts">
+      <button class="tw-btn on" data-v="Midnight">Midnight</button>
+      <button class="tw-btn" data-v="Daylight">Daylight</button>
+    </div>
+  </div>
+  <div class="tw-group">
+    <div class="tw-label">ENERGY</div>
+    <div class="tw-opts" id="energy-opts">
+      <button class="tw-btn on" data-v="Bold">Bold</button>
+      <button class="tw-btn" data-v="Calm">Calm</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── CONFIGURATION ────────────────────────────────────────────────────────────
+// Fill in your Anthropic API key to enable the chatbot.
+// For production, proxy through a backend to keep the key private.
+const ANTHROPIC_API_KEY = '';
+
+// ── GROUNDING PROMPT ─────────────────────────────────────────────────────────
+const GROUNDING = `You are the AI assistant embedded on Praveen S's personal portfolio website. You answer visitors' questions about Praveen accurately, concisely, and in a confident, professional tone. Refer to him as "Praveen". Keep answers short (1-4 sentences) unless asked for detail. If a question is outside what you know about him, say you don't have that detail and suggest emailing him. Never invent facts, dates, employers, or metrics beyond what is provided below.
+
+=== FACTS ABOUT PRAVEEN ===
+Name: Praveen S (Praveen Shivalingaiah)
+Title: Senior Software Engineer — Golang Developer & DevOps Engineer
+Experience: 5+ years building scalable, high-performance backend systems and cloud-native infrastructure.
+Contact: praveenshivalingaiah55@gmail.com · +91 9972282592
+Certification: AWS Certified Cloud Practitioner.
+Education: B.E. in Electrical & Electronics Engineering, Bangalore University (73.9%).
+
+CORE EXPERTISE: Golang microservices architecture, AWS cloud platforms, end-to-end DevOps automation, CI/CD, infrastructure-as-code, developer enablement.
+
+TECHNICAL SKILLS:
+- Languages: Golang, Python, Shell Scripting
+- Cloud: AWS (ECR, EKS, IAM, S3, EC2)
+- Containers/Orchestration: Docker, Kubernetes, Helm
+- IaC & CI/CD: Terraform, Jenkins, GitHub Actions, ArgoCD
+- Databases: PostgreSQL, MongoDB
+- Monitoring: Prometheus, Grafana
+
+WORK HISTORY:
+1. Senior Software Engineer — Golang & DevOps, UST (Client: Cisco Systems), Jul 2025 – Present. CAE (Cloud Application Enterprise) — large-scale cloud platform for Cisco. Golang + Python microservices, CI/CD pipelines, containerized deployments.
+2. Golang & DevOps Engineer, Quest Global Engineering, Dec 2022 – Jul 2025. Key project: Cloud Modules Orchestrator on HPE GreenLake Redstone — Terraform IaC, Docker/K8s hybrid cloud, zero-downtime releases via GitHub Actions + ArgoCD.
+3. Golang Developer, Rejolut (Web3), Feb 2022 – Dec 2022. RESTful APIs over PostgreSQL; FIX-protocol crypto trading service; mentored junior devs.
+4. Golang Developer, Project 10k (CILA LABS), Jan 2021 – Feb 2022. Built Blooprinted (e-learning platform) and accounting/finance microservices in Golang + MongoDB.
+
+CAREER GOALS: Open to senior Golang backend, cloud architecture, and DevOps roles.
+=== END FACTS ===`;
+
+// ── THEME DATA ────────────────────────────────────────────────────────────────
+const ACCENTS = {
+  'Steel Blue':   { a:'#6BA3D6', b:'#8FBEE0', r:'107,163,214' },
+  'Ice Cyan':     { a:'#58B0C4', b:'#82C8D8', r:'88,176,196'  },
+  'Arctic Teal':  { a:'#4FB39C', b:'#7BC9B6', r:'79,179,156'  },
+  'Slate Violet': { a:'#8B93D6', b:'#ABB1E2', r:'139,147,214' },
+};
+const THEMES = {
+  'Midnight': {
+    '--bg':'#0C1826','--bg-rgb':'12,24,38','--bg-alt':'#0A131F',
+    '--surface':'#0F1F30','--surface-2':'#13273B','--surface-3':'#15293D',
+    '--text':'#EEF1F5','--text-mid':'#C3CEDB','--text-dim':'#9DB0C4','--text-faint':'#6F87A0',
+    '--on-accent':'#0C1826',
+  },
+  'Daylight': {
+    '--bg':'#F4F7FA','--bg-rgb':'244,247,250','--bg-alt':'#E9EFF5',
+    '--surface':'#FFFFFF','--surface-2':'#EEF3F8','--surface-3':'#E3EBF3',
+    '--text':'#0E1C2C','--text-mid':'#33485E','--text-dim':'#5C6E80','--text-faint':'#8597A8',
+    '--on-accent':'#0C1826',
+  },
+};
+
+let state = { accent:'Steel Blue', theme:'Midnight', energy:'Bold' };
+
+function applyTheme() {
+  const ac = ACCENTS[state.accent];
+  const th = THEMES[state.theme];
+  const r  = document.documentElement.style;
+  r.setProperty('--accent', ac.a);
+  r.setProperty('--accent-bright', ac.b);
+  r.setProperty('--accent-rgb', ac.r);
+  for (const k in th) r.setProperty(k, th[k]);
+  const decor = state.energy !== 'Calm';
+  document.getElementById('hero-wm').classList.toggle('hidden', !decor);
+  document.getElementById('marquee').classList.toggle('hidden', !decor);
+  document.getElementById('footer-wm').classList.toggle('hidden', !decor);
+}
+
+// ── TWEAKS ───────────────────────────────────────────────────────────────────
+function makeTweakGroup(containerId, key) {
+  document.getElementById(containerId).addEventListener('click', e => {
+    const btn = e.target.closest('.tw-btn');
+    if (!btn) return;
+    document.querySelectorAll('#' + containerId + ' .tw-btn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    state[key] = btn.dataset.v;
+    applyTheme();
+  });
+}
+makeTweakGroup('acc-opts', 'accent');
+makeTweakGroup('theme-opts', 'theme');
+makeTweakGroup('energy-opts', 'energy');
+
+document.getElementById('tweaks-tab').addEventListener('click', () => {
+  document.getElementById('tweaks-panel').classList.add('open');
+  document.getElementById('tweaks-tab').style.display = 'none';
+});
+document.getElementById('tw-close').addEventListener('click', () => {
+  document.getElementById('tweaks-panel').classList.remove('open');
+  document.getElementById('tweaks-tab').style.display = '';
+});
+
+// ── CHAT ─────────────────────────────────────────────────────────────────────
+let chatOpen   = false;
+let chatMsgs   = [];
+let chatBusy   = false;
+
+const panel    = document.getElementById('chat-panel');
+const msgsEl   = document.getElementById('chat-msgs');
+const typing   = document.getElementById('typing');
+const suggEl   = document.getElementById('chat-sugg');
+const inp      = document.getElementById('chat-inp');
+
+function toggleChat() {
+  chatOpen = !chatOpen;
+  panel.classList.toggle('open', chatOpen);
+  document.getElementById('chat-icon').textContent  = chatOpen ? '×' : '✦';
+  document.getElementById('chat-label').textContent = chatOpen ? 'Close' : 'Ask me anything';
+}
+
+function addBubble(role, text) {
+  const row = document.createElement('div');
+  row.className = 'msg-row ' + role;
+  const b = document.createElement('div');
+  b.className = 'bubble ' + role;
+  b.textContent = text;
+  row.appendChild(b);
+  msgsEl.insertBefore(row, typing);
+  msgsEl.scrollTop = msgsEl.scrollHeight;
+}
+
+async function sendMsg(preset) {
+  const text = (preset !== undefined ? preset : inp.value).trim();
+  if (!text || chatBusy) return;
+  inp.value = '';
+  chatBusy  = true;
+  chatMsgs.push({ role:'user', content: text });
+  addBubble('user', text);
+  suggEl.style.display = 'none';
+  typing.classList.add('on');
+  msgsEl.scrollTop = msgsEl.scrollHeight;
+
+  const api = [
+    { role:'user',      content: GROUNDING },
+    { role:'assistant', content: "Understood — I'll answer questions about Praveen accurately and concisely." },
+    ...chatMsgs,
+  ];
+
+  let reply;
+  try {
+    if (!ANTHROPIC_API_KEY) {
+      reply = "The AI assistant needs an API key to work. Add your Anthropic key to the ANTHROPIC_API_KEY constant in the page source. In the meantime, reach Praveen at praveenshivalingaiah55@gmail.com.";
+    } else {
+      const res = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-api-key': ANTHROPIC_API_KEY,
+          'anthropic-version': '2023-06-01',
+          'anthropic-dangerous-direct-browser-calls': 'true',
+        },
+        body: JSON.stringify({ model:'claude-haiku-4-5-20251001', max_tokens:500, messages: api }),
+      });
+      const data = await res.json();
+      reply = data.content?.[0]?.text || '';
+    }
+  } catch {
+    reply = "Couldn't reach the assistant right now. Email Praveen at praveenshivalingaiah55@gmail.com.";
+  }
+  if (!reply) reply = "I don't have that detail — email Praveen at praveenshivalingaiah55@gmail.com.";
+
+  chatMsgs.push({ role:'assistant', content: reply });
+  typing.classList.remove('on');
+  addBubble('bot', reply);
+  chatBusy = false;
+}
+
+document.getElementById('chat-toggle').addEventListener('click', toggleChat);
+document.getElementById('chat-close').addEventListener('click', toggleChat);
+document.getElementById('chat-send').addEventListener('click', () => sendMsg());
+inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMsg(); } });
+document.querySelectorAll('.sugg-btn').forEach(btn => {
+  btn.addEventListener('click', () => sendMsg(btn.dataset.q));
+});
+</script>
+</body>
+</html>
